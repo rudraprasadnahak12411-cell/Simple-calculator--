@@ -1,54 +1,54 @@
-# Simple-calculator--
-A simple calculator program using C language that performs addition, subtraction, multiplication, and division.
-Simple Calculator in C
 
-About the Project
+#include <stdio.h>
 
-This project is a simple calculator developed using the C programming language. It performs basic mathematical operations.
+int main() {
+    int choice;
+    float num1, num2, result;
 
-Features
+    printf("===== SIMPLE CALCULATOR =====\n");
 
-- Addition (+)
-- Subtraction (-)
-- Multiplication (*)
-- Division (/)
-- Division by zero error handling
-- User input using scanf()
+    printf("1. Addition (+)\n");
+    printf("2. Subtraction (-)\n");
+    printf("3. Multiplication (*)\n");
+    printf("4. Division (/)\n");
 
-Technologies Used
+    printf("Enter your choice: ");
+    scanf("%d", &choice);
 
-- C Programming
-- Standard Input/Output Library (stdio.h)
+    printf("Enter first number: ");
+    scanf("%f", &num1);
 
-How to Run
+    printf("Enter second number: ");
+    scanf("%f", &num2);
 
-1. Download the "calculator.c" file.
-2. Open it in a C compiler.
-3. Compile the program using GCC:
+    switch (choice) {
+        case 1:
+            result = num1 + num2;
+            printf("Result = %.2f\n", result);
+            break;
 
-gcc calculator.c -o calculator
+        case 2:
+            result = num1 - num2;
+            printf("Result = %.2f\n", result);
+            break;
 
-4. Run the program:
+        case 3:
+            result = num1 * num2;
+            printf("Result = %.2f\n", result);
+            break;
 
-./calculator
+        case 4:
+            if (num2 != 0) {
+                result = num1 / num2;
+                printf("Result = %.2f\n", result);
+            } else {
+                printf("Error: Division by zero is not allowed.\n");
+            }
+            break;
 
-Sample Output
+        default:
+            printf("Invalid choice!\n");
+    }
 
-===== SIMPLE CALCULATOR =====
-1. Addition (+)
-2. Subtraction (-)
-3. Multiplication (*)
-4. Division (/)
-
-Enter your choice: 1
-Enter first number: 10
-Enter second number: 20
-Result = 30.00
-
-Author
-
-Rudra Prasad Nahak
-
-License
-
-This project is available for educational purposes.
+    return 0;
+}
